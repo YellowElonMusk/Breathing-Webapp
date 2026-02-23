@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Breathe &mdash; Ocean Meditation</title>
+  <meta name="description" content="A calming 60-second guided breathing experience by the ocean. Breathe with the waves, find peace, share a message.">
+  <meta name="theme-color" content="#030810">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Breathe — Ocean Meditation">
+  <meta property="og:description" content="A calming 60-second guided breathing experience by the ocean.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon (inline SVG wave) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Canvas layers -->
+    <canvas id="ocean-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Breathing orb (Apple Watch inspired petal ring) -->
+    <div id="breathing-orb" class="hidden"></div>
+
+    <!-- Phase: Landing -->
+    <div id="phase-landing" class="phase">
+      <h1 class="title">breathe</h1>
+      <p class="subtitle">take a moment with the ocean</p>
+      <button id="btn-begin" class="btn-ocean">begin</button>
+    </div>
+
+    <!-- Phase: Breathing -->
+    <div id="phase-breathing" class="phase hidden">
+      <div class="breathing-text" id="breathing-text">breathe in</div>
+      <div class="breathing-timer" id="breathing-timer">1:00</div>
+      <div class="breathing-progress">
+        <div class="breathing-progress-bar" id="breathing-progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Phase: Messages -->
+    <div id="phase-messages" class="phase hidden">
+      <h2 class="messages-title">messages from the sea</h2>
+      <p class="messages-subtitle">bottles wash ashore with words from strangers</p>
+
+      <!-- Read a message -->
+      <div id="message-display" class="hidden">
+        <div class="message-card">
+          <p id="message-text"></p>
+          <span id="message-author"></span>
+        </div>
+        <button id="btn-next-bottle" class="btn-ocean btn-small visible">find another</button>
+      </div>
+
+      <!-- Write a message -->
+      <div id="write-message" class="hidden">
+        <textarea id="input-message" placeholder="Write your message..." maxlength="280"></textarea>
+        <input id="input-name" type="text" placeholder="Your name (optional)" maxlength="40">
+        <button id="btn-send" class="btn-ocean btn-small visible">send into the sea</button>
+      </div>
+
+      <!-- Sent confirmation -->
+      <div id="sent-confirmation" class="hidden">
+        <p class="sent-text">Your message drifts out to sea...</p>
+      </div>
+
+      <!-- Action buttons -->
+      <div id="bottle-actions" class="bottle-actions">
+        <button id="btn-find-bottle" class="btn-ocean btn-small visible">find a bottle</button>
+        <button id="btn-write-bottle" class="btn-ocean btn-small visible">write a message</button>
+      </div>
+
+      <button id="btn-breathe-again" class="btn-ocean btn-small">breathe again</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

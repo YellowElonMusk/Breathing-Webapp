@@ -1,0 +1,544 @@
+/* =============================================
+   Ocean Breathing Meditation — Styles
+   ============================================= */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030810;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  color: #d0e4f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Canvas Layers --- */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ocean-canvas { z-index: 1; }
+#particle-canvas { z-index: 2; pointer-events: none; }
+
+/* --- Phase Overlays --- */
+.phase {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.phase > * {
+  pointer-events: auto;
+}
+
+.phase.hidden {
+  opacity: 0;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.phase.hidden > * {
+  pointer-events: none !important;
+}
+
+.phase-enter {
+  animation: phaseEnter 1s ease forwards;
+}
+
+@keyframes phaseEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Landing Phase --- */
+.title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+  color: rgba(210, 230, 250, 0.9);
+  text-shadow: 0 0 40px rgba(100, 180, 220, 0.3), 0 0 80px rgba(60, 140, 200, 0.1);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(180, 210, 235, 0.6);
+  margin-top: 0.8rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.subtitle.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Buttons --- */
+.btn-ocean {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: rgba(200, 225, 245, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(150, 200, 230, 0.2);
+  border-radius: 50px;
+  padding: 0.9rem 2.8rem;
+  margin-top: 2.5rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.btn-ocean.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-ocean:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(150, 200, 230, 0.4);
+  color: rgba(220, 240, 255, 0.95);
+  box-shadow: 0 0 30px rgba(80, 160, 210, 0.15);
+}
+
+.btn-ocean:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-small {
+  font-size: 0.95rem;
+  padding: 0.7rem 2rem;
+  margin-top: 1rem;
+}
+
+/* --- Breathing Phase --- */
+#phase-breathing {
+  justify-content: flex-end;
+  padding-bottom: 12vh;
+  gap: 1rem;
+}
+
+.breathing-text {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+  color: rgba(200, 230, 250, 0.85);
+  text-shadow: 0 0 30px rgba(80, 180, 220, 0.25);
+}
+
+.breathing-text.fade-in {
+  animation: textFade 0.6s ease;
+}
+
+@keyframes textFade {
+  0% { opacity: 0.3; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.breathing-timer {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: rgba(160, 200, 225, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.breathing-progress {
+  width: min(200px, 50vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.breathing-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,
+    rgba(80, 180, 220, 0.3),
+    rgba(100, 200, 230, 0.6));
+  border-radius: 2px;
+  transition: width 0.3s linear;
+}
+
+/* --- Breathing Orb (Apple Watch inspired) --- */
+#breathing-orb {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+#breathing-orb.hidden {
+  display: none;
+}
+
+.orb-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%,
+    rgba(120, 220, 240, 0.8),
+    rgba(60, 180, 210, 0.5) 50%,
+    rgba(30, 140, 180, 0.2) 80%,
+    transparent);
+  filter: blur(1px);
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.orb-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(77, 208, 225, 0.55),
+    rgba(38, 198, 218, 0.3) 40%,
+    rgba(0, 150, 180, 0.1) 70%,
+    transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+/* --- Messages Phase --- */
+#phase-messages {
+  justify-content: center;
+  padding: 2rem;
+  gap: 0.5rem;
+}
+
+.messages-title {
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(210, 230, 250, 0.85);
+  text-shadow: 0 0 30px rgba(100, 180, 220, 0.2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.messages-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.messages-subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(160, 200, 230, 0.5);
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.messages-subtitle.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Message Card --- */
+.message-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(150, 200, 230, 0.12);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  max-width: 480px;
+  width: 90vw;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.message-card p {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(210, 230, 250, 0.85);
+  font-style: italic;
+}
+
+.message-card span {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(150, 195, 225, 0.6);
+  letter-spacing: 0.05em;
+}
+
+.bottle-float-in {
+  animation: bottleFloat 0.8s ease-out;
+}
+
+@keyframes bottleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) rotate(-2deg);
+  }
+  60% {
+    transform: translateY(-5px) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* --- Bottle Actions --- */
+.bottle-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.bottle-actions.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Write Message Form --- */
+#write-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: min(420px, 90vw);
+}
+
+#write-message.hidden {
+  display: none;
+}
+
+#write-message textarea,
+#write-message input[type="text"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(210, 230, 250, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(150, 200, 230, 0.15);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  outline: none;
+  resize: none;
+  transition: border-color 0.3s ease;
+}
+
+#write-message textarea {
+  height: 100px;
+}
+
+#write-message textarea::placeholder,
+#write-message input[type="text"]::placeholder {
+  color: rgba(150, 190, 220, 0.35);
+}
+
+#write-message textarea:focus,
+#write-message input[type="text"]:focus {
+  border-color: rgba(100, 190, 225, 0.35);
+}
+
+#write-message textarea,
+#write-message input[type="text"],
+.message-card p {
+  user-select: text;
+}
+
+/* --- Sent Confirmation --- */
+#sent-confirmation {
+  text-align: center;
+}
+
+#sent-confirmation.hidden {
+  display: none;
+}
+
+.sent-text {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 300;
+  color: rgba(100, 210, 230, 0.8);
+  letter-spacing: 0.06em;
+  animation: sentFade 0.8s ease;
+}
+
+@keyframes sentFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Message Display --- */
+#message-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#message-display.hidden {
+  display: none;
+}
+
+/* --- Breathe Again Button --- */
+#btn-breathe-again {
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s ease, transform 1s ease;
+  font-size: 0.85rem;
+  color: rgba(160, 200, 225, 0.5);
+  border-color: rgba(150, 200, 230, 0.1);
+}
+
+#btn-breathe-again.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#btn-breathe-again:hover {
+  color: rgba(200, 225, 245, 0.7);
+  border-color: rgba(150, 200, 230, 0.25);
+}
+
+/* --- Utility --- */
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .btn-ocean {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .btn-small {
+    padding: 0.65rem 1.6rem;
+    font-size: 0.9rem;
+  }
+
+  .message-card {
+    padding: 1.5rem 1.8rem;
+  }
+
+  #breathing-orb {
+    top: 38%;
+    width: 160px;
+    height: 160px;
+  }
+
+  .orb-core {
+    width: 48px;
+    height: 48px;
+  }
+
+  .orb-petal {
+    width: 56px;
+    height: 56px;
+  }
+
+  .bottle-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-height: 600px) {
+  #phase-breathing {
+    padding-bottom: 6vh;
+  }
+
+  #breathing-orb {
+    top: 35%;
+  }
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
